@@ -1,23 +1,33 @@
-import logo from './logo.svg';
+
 import './App.css';
+import { useEffect, useState } from 'react';
+import RepetitionExercise from "./components/RepetitionExercise";
+import DurationExercise from './components/DurationExercise';
 
 function App() {
+
+  const [selectedRepetitionExercise, setRepetitionExercise] = useState(null);
+  const [selectedDurationExercise, setDurationExercise] = useState(null);
+
+  if (selectedRepetitionExercise !== null) {
+    return <RepetitionExercise exerciseId={selectedRepetitionExercise} goBack={() => setRepetitionExercise(null)} />;
+  }
+
+  if (selectedDurationExercise !== null) {
+    return <DurationExercise exerciseId={selectedDurationExercise} goBack={() => setDurationExercise(null)} />;
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Go Do Something!</h1>
+
+      <p>Select an Exercise:</p>
+
+      <button onClick={() => setRepetitionExercise('Push Ups')}>Push Ups</button><br></br>
+      <button onClick={() => setDurationExercise('Bicycling')}>Bicycling</button><br></br>
+      <button onClick={() => setRepetitionExercise('Jumping Jacks')}>Jumping Jacks</button><br></br>
+      <button onClick={() => setDurationExercise('Running')}>Running</button><br></br>
+      <button onClick={() => setRepetitionExercise('Sit Ups')}>Sit Ups</button>
     </div>
   );
 }
